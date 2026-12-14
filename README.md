@@ -1,5 +1,5 @@
 # Demo Video
-https://github.com/user-attachments/assets/bb0fb63a-ec14-42b6-bedd-72814a38797e
+https://github.com/user-attachments/assets/757ba19b-0180-4d27-986b-6dcbd55ee66e
 
 # Key Design Points
 -  I am using a typescript based framework because it is generally lighter to get off the ground than something like Spring Boot 🏃‍♂️‍➡️
