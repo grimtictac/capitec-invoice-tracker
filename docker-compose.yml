@@ -1,10 +1,12 @@
-
 services:
   web:
-    image: registry.digitalocean.com/deno-on-digital-ocean/deno-image:1.0.6
+    build: .
+    image: capitec-invoice-tracker:local
     container_name: capitec-invoice-tracker
+    restart: unless-stopped
     ports:
-      - "8000:8000"
+      # Only reachable from the host (nginx proxies /capitec to it)
+      - "127.0.0.1:8001:8000"
     environment:
       - BASE_PATH=/capitec
       - SENDGRID_API_KEY=${SENDGRID_API_KEY}
