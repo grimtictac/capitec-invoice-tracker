@@ -1,5 +1,5 @@
 import { Router, Context } from "oak";
-import { renderFileToString } from "ejs";
+import { BASE_PATH, render } from "./config.ts";
 import { join } from "path";
 import { DatabaseSync } from "node:sqlite";
 import * as bcrypt from "bcrypt";
@@ -16,16 +16,16 @@ interface State {
 }
 
 export function createLoginRouter(db: DatabaseSync): Router<State> {
-  const router = new Router<State>();
+  const router = new Router<State>({ prefix: BASE_PATH });
 
   // Login page
   router.get("/login", async (ctx: Context<State>) => {
     if (ctx.state.user) {
-      ctx.response.redirect("/");
+      ctx.response.redirect(BASE_PATH + "/");
       return;
     }
     
-    const html = await renderFileToString(join(Deno.cwd(), "views", "login.ejs"), { error: null });
+    const html = await render("login.ejs", { error: null });
     ctx.response.headers.set("Content-Type", "text/html");
     ctx.response.body = html;
   });
@@ -40,7 +40,7 @@ export function createLoginRouter(db: DatabaseSync): Router<State> {
       const password = formData.get("password");
 
       if (!username || !password) {
-        const html = await renderFileToString(join(Deno.cwd(), "views", "login.ejs"), { 
+        const html = await render("login.ejs", { 
           error: "Username and password are required" 
         });
         ctx.response.headers.set("Content-Type", "text/html");
@@ -50,7 +50,7 @@ export function createLoginRouter(db: DatabaseSync): Router<State> {
 
       const user = db.prepare("SELECT * FROM users WHERE username = ?").get(username) as User | undefined;
       if (!user || !await bcrypt.compare(password, user.password)) {
-        const html = await renderFileToString(join(Deno.cwd(), "views", "login.ejs"), { 
+        const html = await render("login.ejs", { 
           error: "Invalid username or password" 
         });
         ctx.response.headers.set("Content-Type", "text/html");
@@ -60,9 +60,9 @@ export function createLoginRouter(db: DatabaseSync): Router<State> {
 
       // Create session
       const session = `${user.id}.${base64Encode(crypto.getRandomValues(new Uint8Array(32)))}`;
-      await ctx.cookies.set("session", session, { httpOnly: true });
+      await ctx.cookies.set("session", session, { httpOnly: true, path: BASE_PATH || "/" });
       
-      ctx.response.redirect("/");
+      ctx.response.redirect(BASE_PATH + "/");
     } else {
       ctx.response.status = 400;
       ctx.response.body = { error: "Invalid form submission" };
@@ -72,12 +72,12 @@ export function createLoginRouter(db: DatabaseSync): Router<State> {
   // Logout handlers (support both GET and POST)
   router.get("/logout", async (ctx: Context<State>) => {
     await ctx.cookies.delete("session");
-    ctx.response.redirect("/login");
+    ctx.response.redirect(BASE_PATH + "/login");
   });
 
   router.post("/logout", async (ctx: Context<State>) => {
     await ctx.cookies.delete("session");
-    ctx.response.redirect("/login");
+    ctx.response.redirect(BASE_PATH + "/login");
   });
 
   return router;

@@ -20,7 +20,7 @@
           </div>
         <% } %>
 
-        <form action="/login" method="POST">
+        <form action="<%= base %>/login" method="POST">
           <div class="form-control w-full">
             <label class="label">
               <span class="label-text">Username</span>
@@ -36,7 +36,7 @@
           </div>
 
           <div class="card-actions justify-end mt-6">
-            <a href="/register" class="link link-hover">Need an account?</a>
+            <a href="<%= base %>/register" class="link link-hover">Need an account?</a>
             <button type="submit" class="btn btn-primary">Login</button>
           </div>
         </form>

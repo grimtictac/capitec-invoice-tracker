@@ -6,5 +6,6 @@ services:
     ports:
       - "8000:8000"
     environment:
+      - BASE_PATH=/capitec
       - SENDGRID_API_KEY=${SENDGRID_API_KEY}
       - SENDGRID_FROM_EMAIL=${SENDGRID_FROM_EMAIL}

@@ -45,15 +45,15 @@
 <body class="bg-white">
     <div class="navbar bg-base-100 shadow-lg">
         <div class="flex-1">
-            <a href="/" class="btn btn-ghost normal-case text-xl text-primary">Capitec Invoice Tracker</a>
+            <a href="<%= base %>/" class="btn btn-ghost normal-case text-xl text-primary">Capitec Invoice Tracker</a>
         </div>
         <div class="flex-none">
             <ul class="menu menu-horizontal px-1">
-                <li><a href="/" class="btn btn-ghost">Home</a></li>
-                <li><a href="/invoices" class="btn btn-ghost">Invoices</a></li>
-                <li><a href="/transactions" class="btn btn-ghost">Transactions</a></li>
+                <li><a href="<%= base %>/" class="btn btn-ghost">Home</a></li>
+                <li><a href="<%= base %>/invoices" class="btn btn-ghost">Invoices</a></li>
+                <li><a href="<%= base %>/transactions" class="btn btn-ghost">Transactions</a></li>
                 <li>
-                    <form action="/logout" method="POST" class="inline">
+                    <form action="<%= base %>/logout" method="POST" class="inline">
                         <button type="submit" class="btn btn-ghost">Logout</button>
                     </form>
                 </li>
@@ -65,8 +65,8 @@
         <!-- Breadcrumb -->
         <div class="text-sm breadcrumbs mb-6">
             <ul>
-                <li><a href="/" class="text-primary">Home</a></li>
-                <li><a href="/invoices" class="text-primary">Invoices</a></li>
+                <li><a href="<%= base %>/" class="text-primary">Home</a></li>
+                <li><a href="<%= base %>/invoices" class="text-primary">Invoices</a></li>
                 <li><%= title %></li>
             </ul>
         </div>
@@ -163,7 +163,7 @@
 
         <!-- Action Buttons -->
         <div class="mt-6 flex gap-4">
-            <a href="/invoices" class="btn btn-primary">
+            <a href="<%= base %>/invoices" class="btn btn-primary">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>
@@ -255,7 +255,7 @@
             }
             
             // Send HTMX request
-            htmx.ajax('POST', '/invoices/<%= invoice.id %>/send-reminder', {
+            htmx.ajax('POST', '<%= base %>/invoices/<%= invoice.id %>/send-reminder', {
                 values: Object.fromEntries(formData),
                 target: '#reminder-result',
                 swap: 'innerHTML'

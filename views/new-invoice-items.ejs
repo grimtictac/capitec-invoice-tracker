@@ -15,7 +15,7 @@
     <!-- Add Item Form -->
     <div class="card bg-base-50 p-4 mb-4">
       <h4 class="font-semibold mb-3">Add New Item</h4>
-      <form hx-post="/invoices/<%= invoiceId %>/items" hx-target="#items-list" hx-swap="beforeend" hx-on::after-request="this.reset()">
+      <form hx-post="<%= base %>/invoices/<%= invoiceId %>/items" hx-target="#items-list" hx-swap="beforeend" hx-on::after-request="this.reset()">
         <div class="grid grid-cols-1 gap-4">
           <!-- Description Input -->
           <div class="form-control w-full">
@@ -69,8 +69,8 @@
     
     <!-- Actions -->
     <div class="card-actions justify-end mt-6">
-      <a href="/invoices" class="btn btn-ghost">View All Invoices</a>
-      <a href="/invoice/<%= invoiceId %>" class="btn btn-primary">View Invoice</a>
+      <a href="<%= base %>/invoices" class="btn btn-ghost">View All Invoices</a>
+      <a href="<%= base %>/invoice/<%= invoiceId %>" class="btn btn-primary">View Invoice</a>
     </div>
   </div>
 </div>

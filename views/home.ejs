@@ -38,13 +38,13 @@
 
             <% } else { %>
               <!-- Guest user buttons -->
-              <a href="/login" class="btn btn-primary btn-lg">
+              <a href="<%= base %>/login" class="btn btn-primary btn-lg">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
                 </svg>
                 Sign In
               </a>
-              <a href="/register" class="btn btn-secondary btn-lg btn-outline">
+              <a href="<%= base %>/register" class="btn btn-secondary btn-lg btn-outline">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
                 </svg>
@@ -64,7 +64,7 @@
             
             <!-- Navigation options for authenticated users -->
             <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <a href="/invoices" class="card bg-base-100 shadow-lg hover:shadow-xl transition-shadow">
+              <a href="<%= base %>/invoices" class="card bg-base-100 shadow-lg hover:shadow-xl transition-shadow">
                 <div class="card-body text-center">
                   <svg class="w-8 h-8 mx-auto mb-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
@@ -74,7 +74,7 @@
                 </div>
               </a>
               
-              <form action="/logout" method="POST" class="inline">
+              <form action="<%= base %>/logout" method="POST" class="inline">
                 <button type="submit" class="card bg-base-100 shadow-lg hover:shadow-xl transition-shadow w-full h-full">
                   <div class="card-body text-center">
                     <svg class="w-8 h-8 mx-auto mb-2 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">

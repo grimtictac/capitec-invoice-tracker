@@ -8,5 +8,5 @@
 </div>
 <script>
   // Update total after adding item
-  htmx.ajax('GET', '/invoices/<%= invoiceId %>/total', {target: '#total-amount', swap: 'innerHTML'});
+  htmx.ajax('GET', '<%= base %>/invoices/<%= invoiceId %>/total', {target: '#total-amount', swap: 'innerHTML'});
 </script>

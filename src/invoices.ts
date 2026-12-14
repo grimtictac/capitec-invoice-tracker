@@ -1,5 +1,5 @@
 import { Router, Context } from "oak";
-import { renderFileToString } from "ejs";
+import { BASE_PATH, render } from "./config.ts";
 import { join } from "path";
 import { DatabaseSync } from "node:sqlite";
 import { getSendGridService, InvoiceEmailData } from "./sendgrid.ts";
@@ -62,12 +62,12 @@ function setStatus(invoice: Invoice): InvoiceWithStatus {
 }
 
 export function createInvoicesRouter(db: DatabaseSync): Router<State> {
-  const router = new Router<State>();
+  const router = new Router<State>({ prefix: BASE_PATH });
 
   // Middleware to check authentication
   router.use(async (ctx: Context<State>, next) => {
     if (!ctx.state.user) {
-      ctx.response.redirect("/login");
+      ctx.response.redirect(BASE_PATH + "/login");
       return;
     }
     await next();
@@ -98,7 +98,7 @@ export function createInvoicesRouter(db: DatabaseSync): Router<State> {
       // Set status for each invoice
       const invoicesWithStatus = invoices.map(setStatus);
       
-      const html = await renderFileToString(join(Deno.cwd(), "views", "invoices.ejs"), { 
+      const html = await render("invoices.ejs", { 
         invoices: invoicesWithStatus,
         title: "All Invoices"
       });
@@ -163,7 +163,7 @@ export function createInvoicesRouter(db: DatabaseSync): Router<State> {
       const invoiceWithTotal = { ...invoice, total };
       const invoiceWithStatus = setStatus(invoiceWithTotal);
       
-      const html = await renderFileToString(join(Deno.cwd(), "views", "invoice-detail.ejs"), {
+      const html = await render("invoice-detail.ejs", {
         invoice: invoiceWithStatus,
         items: items,
         title: `Invoice #${invoice.id}`
@@ -184,7 +184,7 @@ export function createInvoicesRouter(db: DatabaseSync): Router<State> {
       const customersQuery = "SELECT id, name FROM customers ORDER BY name";
       const customers = db.prepare(customersQuery).all() as Array<{id: number, name: string}>;
       
-      const html = await renderFileToString(join(Deno.cwd(), "views", "new-invoice.ejs"), {
+      const html = await render("new-invoice.ejs", {
         customers: customers,
         title: "Create New Invoice",
         error: null
@@ -235,7 +235,7 @@ export function createInvoicesRouter(db: DatabaseSync): Router<State> {
         const customer = db.prepare("SELECT name FROM customers WHERE id = ?").get(customerId) as {name: string};
 
         // Return the items management interface using EJS template
-        const html = await renderFileToString(join(Deno.cwd(), "views", "new-invoice-items.ejs"), {
+        const html = await render("new-invoice-items.ejs", {
           invoiceId: invoiceId,
           customerName: customer.name,
           description: description
@@ -294,7 +294,7 @@ export function createInvoicesRouter(db: DatabaseSync): Router<State> {
         console.log(`Added ${description} to invoice ${invoiceId}`);
 
         // Return the new item HTML using EJS template
-        const itemHtml = await renderFileToString(join(Deno.cwd(), "views", "new-invoice-item-row.ejs"), {
+        const itemHtml = await render("new-invoice-item-row.ejs", {
           description: description,
           amount: parseFloat(amount.toString()),
           invoiceId: invoiceId

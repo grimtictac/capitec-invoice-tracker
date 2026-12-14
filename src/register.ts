@@ -1,5 +1,5 @@
 import { Router, Context } from "oak";
-import { renderFileToString } from "ejs";
+import { BASE_PATH, render } from "./config.ts";
 import { join } from "path";
 import { DatabaseSync } from "node:sqlite";
 import * as bcrypt from "bcrypt";
@@ -15,16 +15,16 @@ interface State {
 }
 
 export function createRegisterRouter(db: DatabaseSync): Router<State> {
-  const router = new Router<State>();
+  const router = new Router<State>({ prefix: BASE_PATH });
 
   // Register page
   router.get("/register", async (ctx: Context<State>) => {
     if (ctx.state.user) {
-      ctx.response.redirect("/");
+      ctx.response.redirect(BASE_PATH + "/");
       return;
     }
     
-    const html = await renderFileToString(join(Deno.cwd(), "views", "register.ejs"), { error: null });
+    const html = await render("register.ejs", { error: null });
     ctx.response.headers.set("Content-Type", "text/html");
     ctx.response.body = html;
   });
@@ -40,7 +40,7 @@ export function createRegisterRouter(db: DatabaseSync): Router<State> {
       const confirmPassword = formData.get("confirmPassword");
 
       if (!username || !password || !confirmPassword) {
-        const html = await renderFileToString(join(Deno.cwd(), "views", "register.ejs"), { 
+        const html = await render("register.ejs", { 
           error: "All fields are required" 
         });
         ctx.response.headers.set("Content-Type", "text/html");
@@ -49,7 +49,7 @@ export function createRegisterRouter(db: DatabaseSync): Router<State> {
       }
 
       if (password !== confirmPassword) {
-        const html = await renderFileToString(join(Deno.cwd(), "views", "register.ejs"), { 
+        const html = await render("register.ejs", { 
           error: "Passwords do not match" 
         });
         ctx.response.headers.set("Content-Type", "text/html");
@@ -60,9 +60,9 @@ export function createRegisterRouter(db: DatabaseSync): Router<State> {
       try {
         const hashedPassword = await bcrypt.hash(password);
         db.prepare("INSERT INTO users (username, password) VALUES (?, ?)").run(username, hashedPassword);
-        ctx.response.redirect("/login");
+        ctx.response.redirect(BASE_PATH + "/login");
       } catch (_error) {
-        const html = await renderFileToString(join(Deno.cwd(), "views", "register.ejs"), { 
+        const html = await render("register.ejs", { 
           error: "Username already taken" 
         });
         ctx.response.headers.set("Content-Type", "text/html");
